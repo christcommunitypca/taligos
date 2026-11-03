@@ -341,3 +341,61 @@ if (heroHeadline) {
     document.createTextNode(headlines[next][1])
   );
 }
+
+
+// RB2B loads only after the visitor accepts optional analytics cookies.
+const rb2bConsentKey = 'taligos.rb2bConsent.v1';
+function loadRb2b() {
+  !function(key) {
+    if (window.reb2b) return;
+    window.reb2b = { loaded: true };
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://ddwl4m2hdecbv.cloudfront.net/b/' + key + '/' + key + '.js.gz';
+    document.getElementsByTagName('script')[0].parentNode.insertBefore(
+      s, document.getElementsByTagName('script')[0]
+    );
+  }('VN080HZY276J');
+}
+
+function getRb2bConsent() {
+  try { return localStorage.getItem(rb2bConsentKey); }
+  catch (_) { return null; }
+}
+
+function saveRb2bConsent(choice) {
+  try { localStorage.setItem(rb2bConsentKey, choice); }
+  catch (_) { /* The choice still applies to this page. */ }
+}
+
+function showCookieChoices() {
+  document.getElementById('cookieChoices')?.remove();
+  const banner = document.createElement('aside');
+  banner.id = 'cookieChoices';
+  banner.className = 'cookie-choices';
+  banner.setAttribute('aria-label', 'Cookie choices');
+  banner.innerHTML = '<p><strong>Choose your cookies</strong><br>We use optional RB2B tracking to understand visits to this website. <a href="privacy.html#visitor-tracking">Learn more</a>.</p><div class="cookie-actions"><button type="button" data-cookie-choice="reject">Decline</button><button type="button" data-cookie-choice="accept">Allow tracking</button></div>';
+  banner.querySelectorAll('[data-cookie-choice]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const choice = button.dataset.cookieChoice;
+      saveRb2bConsent(choice);
+      banner.remove();
+      if (choice === 'accept') loadRb2b();
+      else if (window.reb2b) window.location.reload();
+    });
+  });
+  document.body.appendChild(banner);
+}
+
+if (getRb2bConsent() === 'accept') loadRb2b();
+else if (getRb2bConsent() !== 'reject') showCookieChoices();
+
+const footerLinks = document.querySelector('.footer-links');
+if (footerLinks) {
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.className = 'cookie-settings';
+  settings.textContent = 'Cookie settings';
+  settings.addEventListener('click', showCookieChoices);
+  footerLinks.appendChild(settings);
+}
