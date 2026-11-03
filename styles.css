@@ -31,4 +31,4 @@
 .purpose-banner .audience-tagline{font-size:14px;line-height:1.5;margin-top:16px;max-width:none;color:#39463b;font-weight:500}
 @media(max-width:600px){.purpose-banner .audience-tagline{font-size:13px;max-width:26ch}.hero-content h1{margin-top:12px}}
 
-.mixitup .product-art{background:#e3f1e2;color:#0f7d73}.mixitup .product-number{font-size:clamp(110px,16vw,220px);letter-spacing:-18px;right:12px;bottom:-18px}.tenfold .product-art{background:#ffe5b1;color:#d14531}.tenfold .product-art img{transform:rotate(8deg)}.sounddrop .product-art{background:#dce1fa;color:#202c73}.forge .product-art{background:#ffe8d4;color:#a03f36}.forge .product-art img{transform:rotate(8deg)}
+.mixitup .product-art{background:#dff4ec;color:#0d786d}.mixitup .product-number{font-size:clamp(110px,16vw,220px);letter-spacing:-18px;right:12px;bottom:-18px}.tenfold .product-art{background:#dfe9f9;color:#244c86}.tenfold .product-art img{transform:rotate(8deg)}.sounddrop .product-art{background:#dce1fa;color:#202c73}.forge .product-art{background:#ffe8d4;color:#a03f36}.forge .product-art img{transform:rotate(8deg)}
